@@ -31,7 +31,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.motionEventSpy
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.res.painterResource
@@ -195,19 +197,169 @@ fun Perfil() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally
     ) {
         val painter = painterResource(R.drawable.maxito)
-    Image(
-        painter = painter,
-        contentDescription = "foto",
-        contentScale = ContentScale.Crop,
-        modifier = Modifier.size(120.dp)
-            .width(width = 200.dp)
-            .height(200.dp)
-            .align(Alignment.CenterHorizontally)
-            .clip(CircleShape)
-    )
+        Image(
+            painter = painter,
+            contentDescription = "foto",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .size(120.dp)
+                .width(width = 200.dp)
+                .height(200.dp)
+                .align(Alignment.CenterHorizontally)
+                .clip(CircleShape)
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = "Max Vertappen",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
+        )
+        Text(
+            text = "Piloto de Fórmula 1",
+            fontSize = 18.sp,
+
+            )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            Column() {
+                Text(
+                    text = "150",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp
+                )
+                Text(
+                    text = "post",
+                    fontWeight = FontWeight.Bold,
+                    color = Color.LightGray
+                )
+
+            }
+            Column() {
+                Text(
+                    text = "1.5M",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp
+                )
+                Text(
+                    text = "followers",
+                    fontWeight = FontWeight.Bold,
+                    color = Color.LightGray
+                )
+            }
+            Column() {
+                Text(
+                    text = "5M",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp
+                )
+                Text(
+                    text = "likes",
+                    fontWeight = FontWeight.Bold,
+                    color = Color.LightGray
+                )
+            }
+
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Row(modifier = Modifier.fillMaxWidth().
+        padding(horizontal = 16.dp)) {
+            Button(
+                onClick = {},
+                modifier = Modifier.weight(1f)
+            ) {Text("SEGUIR")}
+            Button(
+                onClick = {},
+                modifier = Modifier.weight(1f)
+            ) {Text("MENSAJE")}
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Column() {
+            Text(
+                text = "Intereses",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Start,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween)
+                 {
+                     Text("Ciclismo",
+                         modifier =     Modifier.background(Color.LightGray),
+                         fontSize = 18.sp,)
+
+                     Text("Programación",
+                         modifier =     Modifier.background(Color.LightGray),
+                         fontSize = 18.sp,)
+                     Text("UI/UX",
+                         modifier =     Modifier.background(Color.LightGray),
+                         fontSize = 18.sp,)
+
+                 }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween){
+                Text("Música",
+                    modifier =     Modifier.background(Color.LightGray),
+                    fontSize = 18.sp)
+                Text("Viajes",
+                    modifier =     Modifier.background(Color.LightGray),
+                    fontSize = 18.sp)
+                Text("Gaming",
+                    modifier =     Modifier.background(Color.LightGray),
+                    fontSize = 18.sp)
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+            Column() {
+                Text(
+                    text = "Proyectos Recientes",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Start
+                )
+            }
+            Column(modifier = Modifier.fillMaxWidth(),) {
+                Row(modifier = Modifier.fillMaxWidth()
+                    .background(Color.Gray)
+                    .padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    val painter = painterResource(R.drawable.max)
+                    Image(
+                        painter = painter,
+                        contentDescription = "oracle",
+                        modifier = Modifier.size(150.dp)
+                    )
+
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+
+                        Text(
+                            text = "Telemetry Analyzer",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp
+                        )
+
+                        Text(
+                            text = "Sistema que analiza datos de carrera en tiempo real."
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Button(
+                            onClick = {},
+                            modifier = Modifier.align(Alignment.End)
+                        ) {
+                            Text("Ver Proyecto")
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
