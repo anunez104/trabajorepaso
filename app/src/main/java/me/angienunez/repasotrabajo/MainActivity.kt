@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialogDefaults.containerColor
 import androidx.compose.material3.Button
@@ -29,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
@@ -139,46 +141,75 @@ fun Producto() {
                 onClick = {},
                 modifier = Modifier.weight(1f),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Red)
+                    containerColor = Color.Red
+                )
             ) {
                 Text("Eliminar")
             }
         }
     }
-    }
+}
+
 @Preview(
     showBackground = true,
     showSystemUi = true
 )
 @Composable
-fun Tutorial(){
-Column(modifier = Modifier.fillMaxSize()
-    .padding(top = 25.dp)) {
-    val painter = painterResource(R.drawable.compouse)
-    Image(
-        painter = painter,
-        contentDescription = "compuse",
-        modifier = Modifier.fillMaxWidth(),
-        contentScale = ContentScale.FillWidth
-    )
-    Text(
-        text = "Tutorial Compouse",
-        fontSize = 24.sp,
-        modifier = Modifier.padding(16.dp)
-    )
-    Text(
-        text = "Jetpack Compose is a modern toolkit for building native Android UI. Compose simplifies and accelerates UI development on Android with less code, powerful tools, and intuitive Kotlin APIs.",
-        textAlign = TextAlign.Justify,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp)
-    )
-    Text(
-        text = "In this tutorial, you build a simple UI component with declarative functions. You call Compose functions to say what elements you want and the Compose compiler does the rest. Compose is built around Composable functions. These functions let you define your app's UI programmatically because they let you describe how it should look and provide data dependencies, rather than focus on the process of the UI's construction, such as initializing an element and then attaching it to a parent. To create a Composable function, you add the @Composable annotation to the function name.",
-        modifier = Modifier.padding(16.dp),
-        textAlign = TextAlign.Justify
-    )
-}
+fun Tutorial() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(top = 25.dp)
+    ) {
+        val painter = painterResource(R.drawable.compouse)
+        Image(
+            painter = painter,
+            contentDescription = "compuse",
+            modifier = Modifier.fillMaxWidth(),
+            contentScale = ContentScale.FillWidth
+        )
+        Text(
+            text = "Tutorial Compouse",
+            fontSize = 24.sp,
+            modifier = Modifier.padding(16.dp)
+        )
+        Text(
+            text = "Jetpack Compose is a modern toolkit for building native Android UI. Compose simplifies and accelerates UI development on Android with less code, powerful tools, and intuitive Kotlin APIs.",
+            textAlign = TextAlign.Justify,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp)
+        )
+        Text(
+            text = "In this tutorial, you build a simple UI component with declarative functions. You call Compose functions to say what elements you want and the Compose compiler does the rest. Compose is built around Composable functions. These functions let you define your app's UI programmatically because they let you describe how it should look and provide data dependencies, rather than focus on the process of the UI's construction, such as initializing an element and then attaching it to a parent. To create a Composable function, you add the @Composable annotation to the function name.",
+            modifier = Modifier.padding(16.dp),
+            textAlign = TextAlign.Justify
+        )
+    }
 }
 
+@Preview(
+    showBackground = true,
+    showSystemUi = true
+)
+@Composable
+fun Perfil() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        val painter = painterResource(R.drawable.maxito)
+    Image(
+        painter = painter,
+        contentDescription = "foto",
+        contentScale = ContentScale.Crop,
+        modifier = Modifier.size(120.dp)
+            .width(width = 200.dp)
+            .height(200.dp)
+            .align(Alignment.CenterHorizontally)
+            .clip(CircleShape)
+    )
+    }
+}
 
 
 
